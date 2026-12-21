@@ -142,6 +142,7 @@ window.createRoomWalker=(T,source,home)=>{
   const sharedLegGeo=new T.CapsuleGeometry(.047,.49,6,12);
   const sharedSoleGeo=new T.CapsuleGeometry(.046,.065,5,10);
   const sharedShadowGeo=new T.CircleGeometry(.24,28);
+  const headingGeo=new T.CircleGeometry(.135,3,-Math.PI/2);
   const sharedRingGeo=new T.RingGeometry(.21,.255,32);
   const sharedHitGeo=new T.CylinderGeometry(.25,.25,1.72,12);
 
@@ -303,6 +304,10 @@ window.createRoomWalker=(T,source,home)=>{
     const hitMesh=new T.Mesh(sharedHitGeo,hitMat);
     hitMesh.position.y=.86*heightScale;
     hitMesh.userData={memberId:id};
+    const heading=new T.Mesh(headingGeo,ringMat);
+    heading.rotation.x=-Math.PI/2;
+    heading.position.set(0,.026,.44);
+    avatar.add(heading);
     avatar.add(hitMesh);
 
     let badgeTex=drawBadgeTexture(name,colorHex);
@@ -319,6 +324,7 @@ window.createRoomWalker=(T,source,home)=>{
       hitMesh,
       setActive(on){
         curActive=Boolean(on);
+        heading.visible=curActive;
         ringMat.color.set(curActive?'#ffffff':curColor);
         ringMat.opacity=curActive?.94:.28;
         ring.scale.setScalar(curActive?1.16:1);

@@ -107,6 +107,8 @@ window.createHomeManageStudio = function createHomeManageStudio(ctx) {
       ctx.showToast('访客模式不可编辑', true);
       return;
     }
+    previousView = null;
+    listOffset = 0;
     state.tab = initialTab;
     const rooms = getRooms();
     if (!state.pairRoom || !rooms.some(r => r.id === state.pairRoom)) state.pairRoom = rooms[0]?.id || '';
@@ -1554,19 +1556,37 @@ window.createHomeManageStudio = function createHomeManageStudio(ctx) {
         </section>`}`;
   }
 
+  let previousView = null;
+  let listOffset = 0;
+
   function render() {
     nav.querySelectorAll('[data-tab]').forEach(btn => {
       btn.setAttribute('aria-pressed', String(btn.dataset.tab === state.tab));
     });
 
-    if (state.tab === 'assets') stage.innerHTML = renderAssetsTab();
-    else if (state.tab === 'pair') stage.innerHTML = renderPairTab();
-    else if (state.tab === 'scenes') stage.innerHTML = renderScenesTab();
-    else if (state.tab === 'automations') stage.innerHTML = renderAutomationsTab();
-    else if (state.tab === 'rooms') stage.innerHTML = renderRoomsTab();
-    else if (state.tab === 'members') stage.innerHTML = renderMembersTab();
-    else if (state.tab === 'guest') stage.innerHTML = renderGuestTab();
-    else if (state.tab === 'logs') stage.innerHTML = renderLogsTab();
+    const pages = {
+      assets: renderAssetsTab, pair: renderPairTab, scenes: renderScenesTab,
+      automations: renderAutomationsTab, rooms: renderRoomsTab,
+      members: renderMembersTab, guest: renderGuestTab, logs: renderLogsTab
+    };
+    const page = document.createElement('template');
+    page.innerHTML = pages[state.tab]();
+    const header = page.content.querySelector('.mg-head');
+    const body = stage.querySelector('.manage-scroll');
+    stage.querySelector('.manage-heading').replaceChildren(...(header ? [header] : []));
+    const editing = Boolean((state.tab === 'scenes' && state.editingSceneId)
+      || (state.tab === 'automations' && state.ruleDraft));
+    let offset = body.scrollTop;
+    if (previousView?.tab !== state.tab) {
+      listOffset = 0;
+      offset = 0;
+    } else if (editing !== previousView.editing) {
+      if (editing) listOffset = offset;
+      offset = editing ? 0 : listOffset;
+    }
+    body.replaceChildren(page.content);
+    body.scrollTop = offset;
+    previousView = { tab: state.tab, editing };
 
     wireDropzone();
   }

@@ -597,6 +597,9 @@
     let activeDeviceId = null;
     let expandedDeviceId = null;
     let expandedCategoryKey = null;
+    let hoverDevice = null, hoverCategory = null;
+    const changedDevices = new Set();
+    let feedbackTimer;
     const HOME_CATEGORIES = [
       { key: 'lighting', label: '灯光', unit: '盏', types: ['lamp', 'switch'], orbCls: 'is-lamp', icon: ICONS.bulb },
       { key: 'climate', label: '空调', unit: '台', types: ['ac'], orbCls: 'is-ac-cool', icon: ICONS.snow },
@@ -781,12 +784,16 @@
         sprite.material.opacity = overheadFactor * 0.96;
         sprite.scale.set(lblW, lblW * (80 / 256), 1);
       }
-      const mScale = metersPerPixel * 34;
+      const mScale = metersPerPixel * T.MathUtils.clamp(0.72 / metersPerPixel, 26, 38);
       for (const [id, vis] of deviceVisuals) {
         if (!vis.marker) continue;
-        vis.marker.visible = overheadFactor > 0.015;
-        vis.marker.material.opacity = overheadFactor;
-        vis.marker.scale.setScalar(id === activeDeviceId ? mScale * 1.22 : mScale);
+        const highlighted = id === hoverDevice || changedDevices.has(id) ||
+          (hoverCategory && vis.category === hoverCategory);
+        const emphasis = highlighted && detail < 0.35;
+        vis.marker.visible = emphasis || overheadFactor > 0.015;
+        vis.marker.material.opacity = emphasis ? 1 : overheadFactor;
+        vis.marker.renderOrder = emphasis ? 8 : 6;
+        vis.marker.scale.setScalar(emphasis ? metersPerPixel * 42 : id === activeDeviceId ? mScale * 1.22 : mScale);
       }
       const ringAdj = T.MathUtils.clamp(metersPerPixel * 70, 0.85, 2.0);
       floorRing.scale.setScalar(ringAdj);
@@ -1590,6 +1597,10 @@
 
       rebuildPrivacyVeils();
       layoutRoomLabels();
+      for (const item of localPlan.items) {
+        const vis = deviceVisuals.get(item.id);
+        if (vis) vis.category = deviceCategory(item).key;
+      }
       lastTopologySig = planTopologySig(localPlan);
       updateSelectionRing(true);
       markShadowDirty();
@@ -3098,6 +3109,7 @@
     // Snapshot & Commands
     // ==========================================================================
     function applySnapshot(next, resetView = false) {
+      const previous = new Map(resetView ? [] : snapshot?.plan?.items.map(it => [it.id, it]));
       snapshot = next;
       localPlan = clone(next.plan);
       syncTimeOfDayAtmosphere(false);
@@ -3107,6 +3119,22 @@
         sync3DStatesFromPlan();
       }
       syncUI();
+      const changes = localPlan.items.filter(it => {
+        const prev = previous.get(it.id);
+        return prev && Object.keys(types[it.type]?.caps || {}).some(key => prev[key] !== it[key]);
+      });
+      if (changes.length || resetView) {
+        clearTimeout(feedbackTimer);
+        changedDevices.clear();
+        changes.forEach(it => changedDevices.add(it.id));
+        markPanelDevices(changedDevices, 'is-updated');
+        feedbackTimer = setTimeout(() => {
+          changedDevices.clear();
+          markPanelDevices(changedDevices, 'is-updated');
+          repaint();
+        }, 1400);
+        repaint();
+      }
       if (resetView) {
         selectedRoom = null; zoom = 1; focusPoint = null; closeupBulbId = null;
         move({ speed: 11.5 });
@@ -3236,9 +3264,77 @@
       }
     });
 
+    function pickInteractive() {
+      const targets = [];
+      for (const { actor } of residentActors.values()) {
+        if (actor.avatar.visible) targets.push(actor.hitMesh);
+      }
+      for (const { node, marker, hit } of deviceVisuals.values()) {
+        if (!node.visible || !marker) continue;
+        if (marker.visible && plan2D) targets.push(marker);
+        targets.push(hit);
+      }
+      const hit = liveRay.intersectObjects(targets, false)[0];
+      if (hit || focusPoint) return hit;
+      // Keep small devices selectable at whole-home zoom, without scaling the model.
+      const point = new T.Vector3();
+      let nearest, radius = 15;
+      for (const { node, marker, worldPos } of deviceVisuals.values()) {
+        if (!marker || !node.visible) continue;
+        point.copy(worldPos).project(camera);
+        if (Math.abs(point.z) > 1) continue;
+        const distance = Math.hypot((point.x - ndcTmp.x) * canvasRect.width,
+          (point.y - ndcTmp.y) * canvasRect.height) / 2;
+        if (distance < radius) {
+          nearest = { object: marker };
+          radius = distance;
+        }
+      }
+      return nearest;
+    }
+
+    const chips = el('deviceChips');
+    function markPanelDevices(ids, cls) {
+      const categories = new Set([...ids].map(id => deviceVisuals.get(id)?.category));
+      chips.querySelectorAll('[data-dev], [data-cat-dev], [data-cat]').forEach(card => {
+        const { dev, catDev, cat } = card.dataset;
+        card.classList.toggle(cls, cat ? categories.has(cat) : ids.has(dev || catDev));
+      });
+    }
+    function previewDevice(id = null, category = null) {
+      if (id === hoverDevice && category === hoverCategory) return;
+      hoverDevice = id;
+      hoverCategory = category;
+      markPanelDevices(new Set(id ? [id] : []), 'is-linked');
+      repaint();
+    }
+    chips.addEventListener('pointerover', e => {
+      if (e.pointerType === 'touch') return;
+      const card = e.target.closest('[data-dev], [data-cat-dev], [data-cat]');
+      previewDevice(card?.dataset.dev || card?.dataset.catDev, card?.dataset.cat);
+    });
+    chips.addEventListener('pointerleave', () => previewDevice());
+
+    let hoverFrame = 0;
+    function clearHover() {
+      cancelAnimationFrame(hoverFrame);
+      hoverFrame = 0;
+      canvas.classList.remove('is-interactive');
+      previewDevice();
+    }
+    canvas.addEventListener('pointerleave', clearHover);
+    canvas.addEventListener('pointerdown', clearHover);
     canvas.addEventListener('pointermove', e => {
-      // Fast bailout: zero raycasting & zero layout reads on idle mouse hover!
-      if (!installingBulb && !placingDevice && pointer?.id !== e.pointerId) return;
+      if (!installingBulb && !placingDevice && !pointer) {
+        if (e.pointerType !== 'touch' && !hoverFrame) hoverFrame = requestAnimationFrame(() => {
+          hoverFrame = 0;
+          raycastFloor(e);
+          const picked = pickInteractive();
+          canvas.classList.toggle('is-interactive', !!picked);
+          previewDevice(picked?.object.userData.deviceId);
+        });
+        return;
+      }
 
       if ((installingBulb || placingDevice) && (!pointer || !pointer.dragged)) {
         const hitFloor = raycastFloor(e);
@@ -3317,14 +3413,7 @@
         return;
       }
 
-      const residentHits = [...residentActors.values()]
-        .filter(entry => entry.actor.avatar.visible)
-        .map(entry => entry.actor.hitMesh);
-      const pickTargets = [
-        ...residentHits,
-        ...[...deviceVisuals.values()].flatMap(v => v.marker?.visible ? [v.marker, v.hit] : [v.hit])
-      ];
-      const picked = liveRay.intersectObjects(pickTargets, false)[0];
+      const picked = pickInteractive();
       if (picked?.object?.userData?.memberId !== undefined) {
         const mid = picked.object.userData.memberId;
         try {
