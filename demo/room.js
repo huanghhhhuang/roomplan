@@ -18,17 +18,23 @@
   };
 
   const ICONS = {
+    floor_heat: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17h20v4H2zM6 13V4m-3 3 3-3 3 3m3 6V3m6 10V4m-3 3 3-3 3 3"/></svg>`,
+    purifier: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><circle cx="12" cy="8" r="2"/><path d="M8.5 14h7m-7 3h7"/></svg>`,
+    dehumidifier: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M7 6h10M7 9h10M12 12q-5 6 0 6.5 5-.5 0-6.5Z"/></svg>`,
+    humidifier: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14l2 6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM8 9c-3-3 2-3 0-6m4 6c-3-3 2-3 0-7m4 7c-3-3 2-3 0-6M10 17h4"/></svg>`,
+    ac: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="11" rx="3"/><path d="M5 15v-4h14v4M16 7h2M7 18l-1 2m6-2v3m5-3 1 2"/></svg>`,
     bulb: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a6.5 6.5 0 0 0-4.2 11.45c.75.64 1.2 1.54 1.2 2.55h6c0-1.01.45-1.91 1.2-2.55A6.5 6.5 0 0 0 12 2zm-2.5 16h5v1.3a2.5 2.5 0 0 1-5 0V18z"/></svg>`,
     snow: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.93 7l14.14 10M4.93 17L19.07 7M9.5 4.2L12 6.6l2.5-2.4M9.5 19.8L12 17.4l2.5 2.4M3.8 10.2l3.1-.5-1.1-2.9M18.2 17.2l-1.1-2.9 3.1-.5M3.8 13.8l3.1.5-1.1 2.9M18.2 6.8l-1.1 2.9 3.1.5"/></svg>`,
     flame: `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.4 2.3c.5 3.2-1.8 4.9-2.8 7.1-.7 1.5-.2 3.2 1.2 3.9-.3-1.4.5-2.6 1.7-3.4 2.1 2.1 3.5 4.6 3.5 7.1a5 5 0 0 1-10 0c0-3.3 2-6.1 4.1-8.4.9-1 1.8-3.2 2.3-6.3z"/></svg>`,
     droplet: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7l5.66 5.66a8 8 0 1 1-11.32 0z"/></svg>`,
     wind: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 4.6A2 2 0 1 1 11 8H2m10.6 11.4A2 2 0 1 0 14 16H2m15.7-8.3A2.5 2.5 0 1 1 19.5 12H2"/></svg>`,
-    curtain: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18M5 4v16M10 4c0 6-2 10-5 12M19 4v16M14 4c0 6 2 10 5 12"/></svg>`,
-    camera: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
+    curtain: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h20M4 4v17h6L7 14c3-3 3-7 3-10m10 0v17h-6l3-7c-3-3-3-7-3-10M4 14h3m10 0h3"/></svg>`,
+    camera: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="15" rx="6"/><circle cx="12" cy="9.5" r="3.6"/><path d="M12 17v4m-5 0h10"/></svg>`,
+    vacuum: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="2"/><path d="M6 16h12"/></svg>`,
     power: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v10M18.4 6.6a9 9 0 1 1-12.8 0"/></svg>`,
     sun: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`,
     lock: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
-    fan: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2.2"/><path d="M12 10c0-4 3.5-6 5-3s-1 5-5 3zm2 2c4 0 6 3.5 3 5s-5-1-3-5zm-2 2c0 4-3.5 6-5 3s1-5 5-3zm-2-2c-4 0-6-3.5-3-5s5 1 3 5z"/></svg>`,
+    fan: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path fill="currentColor" stroke="none" d="M11 10C5 3 14-1 17 4q2 4-4 6Zm3 1c9-3 9 7 4 8q-4 1-5-5Zm-4 2c1 10-9 6-8 1q1-4 8-3Z"/></svg>`,
     outlet: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9v4M15 9v4M12 15.5v1.5"/></svg>`,
     speaker: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="12" cy="14" r="3"/><circle cx="12" cy="7.5" r="1"/></svg>`,
     check: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`
@@ -252,6 +258,10 @@
         iconKey = 'curtain'; accent = '#14b8a6';
       } else if (isCam) {
         iconKey = 'camera'; accent = '#10b981';
+      } else if (type === 'floor_heat') {
+        iconKey = 'floor_heat'; accent = '#f97316';
+      } else if (type === 'vacuum') {
+        iconKey = 'vacuum'; accent = '#8b5cf6';
       } else if (type === 'speaker') {
         iconKey = 'speaker'; accent = '#8b5cf6';
       } else if (type === 'purifier') {
@@ -265,6 +275,7 @@
       } else if (type === 'outlet') {
         iconKey = 'outlet'; accent = '#f59e0b';
       }
+      if (['ac', 'humidifier', 'dehumidifier', 'purifier'].includes(type)) iconKey = type;
       return { iconKey, isOn, accent };
     }
 
@@ -602,7 +613,7 @@
     let feedbackTimer;
     const HOME_CATEGORIES = [
       { key: 'lighting', label: '灯光', unit: '盏', types: ['lamp', 'switch'], orbCls: 'is-lamp', icon: ICONS.bulb },
-      { key: 'climate', label: '空调', unit: '台', types: ['ac'], orbCls: 'is-ac-cool', icon: ICONS.snow },
+      { key: 'climate', label: '空调', unit: '台', types: ['ac'], orbCls: 'is-ac-cool', icon: ICONS.ac },
       { key: 'curtain', label: '窗帘', unit: '扇', types: ['curtain'], orbCls: 'is-curtain', icon: ICONS.curtain },
       { key: 'air', label: '环境净化', unit: '台', types: ['purifier', 'humidifier', 'dehumidifier', 'fan'], orbCls: 'is-fan', icon: ICONS.wind },
       { key: 'security', label: '安防监控', unit: '台', types: ['camera', 'lock'], orbCls: 'is-camera', icon: ICONS.camera },
@@ -656,28 +667,23 @@
     const usableAspect = () => Math.max(0.42, (viewport.clientWidth - rightReservePx()) / Math.max(1, viewport.clientHeight));
     const logHeight = (w, h) => Math.log(Math.max(0.5, Math.max(h, w / usableAspect()) / zoom));
 
-    function activeLayoutBounds() {
-      if (isScanMode()) return (selectedRoom && scanRooms.get(selectedRoom)?.floorBounds) || scanTotalBounds;
-      return (selectedRoom && customRoomBounds.get(selectedRoom)) || customTotalBounds;
-    }
-
     function desired() {
       if (focusPoint) {
         return { x: focusPoint.x, y: focusPoint.y, z: focusPoint.z, polar: 1.31, yaw: yaw3, scale: logHeight(0.35, 0.34), detail: 1 };
       }
-      const box = activeLayoutBounds();
+      const box = isScanMode() ? scanTotalBounds : customTotalBounds;
       const center = box.getCenter(new T.Vector3());
       const size = box.getSize(new T.Vector3());
       const out = {
         x: center.x, y: plan2D ? 0 : 0.31, z: center.z,
         polar: plan2D ? 0 : tilt3, yaw: plan2D ? 0 : yaw3, detail: 0
       };
-      const pad = selectedRoom ? 1.95 : 2.25;
+      const pad = 2.25;
       const c = Math.abs(Math.cos(yaw3)), s = Math.abs(Math.sin(yaw3));
       const maxH = isScanMode() ? scanTotalBounds.max.y : 2.55;
       out.scale = plan2D
         ? logHeight(size.x + pad, size.z + pad)
-        : logHeight(size.x * c + size.z * s + pad, (size.x * s + size.z * c) * Math.cos(tilt3) + (selectedRoom ? 2.5 : maxH) * Math.sin(tilt3) + pad);
+        : logHeight(size.x * c + size.z * s + pad, (size.x * s + size.z * c) * Math.cos(tilt3) + maxH * Math.sin(tilt3) + pad);
       return out;
     }
 
@@ -776,21 +782,188 @@
       else { fxFrame = 0; fxLast = null; }
     }
 
+    // Room controls live in screen space so their hit areas never shrink with the mesh.
+    const bubbleLayer = document.createElement('div');
+    bubbleLayer.className = 'plan-bubbles';
+    bubbleLayer.hidden = true;
+    viewport.append(bubbleLayer);
+    const bubbles = [];
+    const bubbleDevices = new Map();
+
+    function rebuildBubbles() {
+      bubbles.length = 0;
+      bubbleDevices.clear();
+      bubbleLayer.replaceChildren();
+      for (const room of localPlan.rooms) {
+        if (room.restricted) continue;
+        const bounds = isScanMode() ? scanRooms.get(room.id)?.floorBounds : customRoomBounds.get(room.id);
+        if (!bounds) continue;
+        const items = localPlan.items.filter(it => deviceVisuals.get(it.id)?.marker &&
+          (roomOfPlanItem(it)?.id || (it.mount === 'ceiling' && 'living')) === room.id);
+        const node = document.createElement('div');
+        node.className = 'plan-bubble';
+        node.innerHTML = `<button type="button" class="bubble-name" data-place="${esc(room.id)}">${esc(shortRoomLabel(room))}</button>`;
+        for (const it of items) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.dataset.mapDevice = it.id;
+          node.append(button);
+          bubbleDevices.set(it.id, button);
+        }
+        const columns = Math.min(4, items.length);
+        node.style.setProperty('--cols', columns);
+        bubbleLayer.append(node);
+        const center = bounds.getCenter(new T.Vector3());
+        center.y = 0;
+        bubbles.push({ id: room.id, node, center, columns, rows: Math.ceil(items.length / 4) });
+      }
+      syncBubbles();
+    }
+
+    function syncBubbles() {
+      for (const it of localPlan.items) {
+        const button = bubbleDevices.get(it.id);
+        if (!button) continue;
+        const { iconKey, accent, isOn } = resolveBadgeStyle(it);
+        if (button.dataset.icon !== iconKey) {
+          button.className = 'bubble-device';
+          button.dataset.icon = iconKey;
+          button.innerHTML = ICONS[iconKey] || ICONS.power;
+          button.style.setProperty('--tint', accent);
+        }
+        button.classList.toggle('on', it.type === 'camera' ? isOn : isItemOn(it));
+        const label = it.name + ' · ' + shortStateText(it);
+        if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
+      }
+    }
+
+    function layoutBubbles(width, height, reserve, metersPerPixel, portraitBoxes) {
+      const visible = plan2D && state.polar < 0.22 && !focusPoint && !installingBulb && !placingDevice;
+      if (bubbleLayer.hidden === visible) {
+        previewDevice();
+        bubbleLayer.hidden = !visible;
+      }
+      if (!visible) return;
+      const right = width - reserve;
+      const compact = metersPerPixel > (bubbleLayer.classList.contains('compact') ? .032 : .035);
+      if (compact !== bubbleLayer.classList.contains('compact')) {
+        bubbleLayer.classList.toggle('compact', compact);
+
+      }
+      const scale = compact ? 1 : T.MathUtils.clamp(.024 / metersPerPixel, .8, 1);
+      const point = new T.Vector3();
+      const project = pos => {
+        point.copy(pos).project(camera);
+        return { x: (1 + point.x) * width / 2, y: (1 - point.y) * height / 2 };
+      };
+      const occupied = portraitBoxes;
+      const people = occupied.slice();
+      // Keep anchors stable while walking. Only solve collisions for a new camera pose.
+      const pose = [right, height, state.x, state.z, state.scale, state.polar, state.yaw, compact, compact ? selectedRoom : null].join(':');
+      for (const bubble of bubbles) {
+        const { node, center, columns, rows } = bubble;
+        const { x, y } = project(center);
+        const collapsed = compact && bubble.id !== selectedRoom;
+        if (bubble.collapsed !== collapsed) {
+          bubble.collapsed = collapsed;
+          node.classList.toggle('collapsed', collapsed);
+          for (const button of node.querySelectorAll('.bubble-device')) button.inert = collapsed;
+        }
+        const w = collapsed ? 54 : Math.max(56, columns * 34 + 10) * scale;
+        const h = collapsed ? 40 : (32 + rows * 34) * scale;
+        const outside = x < 0 || x > right || y < 0 || y > height;
+        if (node.hidden !== outside) node.hidden = outside;
+        if (node.hidden) continue;
+        if (bubble.pose === pose) {
+          const box = bubble.box;
+          node.classList.toggle('over-person', people.some(p =>
+            Math.abs(p.x-box.x) < box.w/2+12 && Math.abs(p.y-box.y) < box.h/2+12));
+          occupied.push(box);
+          continue;
+        }
+        node.classList.remove('over-person');
+        let best, cost = Infinity;
+        for (let i = 0; i <= 10; i++) {
+          for (let j = 0; j < (i ? 12 : 1); j++) {
+            const angle = j * Math.PI / 6;
+            const cx = T.MathUtils.clamp(x + 16*i*Math.cos(angle), w/2+5, right-w/2-5);
+            const cy = T.MathUtils.clamp(y + 16*i*Math.sin(angle), h/2+80, height-h/2-78);
+            let score = Math.hypot(cx-x, cy-y);
+            if (bubble.box) score += .45 * Math.hypot(cx-bubble.box.x, cy-bubble.box.y);
+            for (const rect of occupied) {
+              const dx = (rect.w+w)/2 + 6 - Math.abs(cx-rect.x);
+              const dy = (rect.h+h)/2 + 6 - Math.abs(cy-rect.y);
+              if (dx > 0 && dy > 0) score += 1000 + dx*dy;
+            }
+            if (score < cost) {
+              cost = score;
+              best = { x: cx, y: cy, w, h };
+            }
+          }
+          if (cost <= 16*(i+1)) break;
+        }
+        bubble.pose = pose;
+        bubble.box = best;
+        occupied.push(best);
+        node.style.transform = `translate3d(${Math.round(best.x-w/2)}px,${Math.round(best.y-h/2)}px,0) scale(${scale})`;
+      }
+      syncBubbleHighlights();
+    }
+
+    function syncBubbleHighlights() {
+      for (const [id, button] of bubbleDevices) {
+        button.classList.toggle('linked', hoverDevice === id || !!hoverCategory && deviceVisuals.get(id)?.category === hoverCategory);
+        button.classList.toggle('selected', expandedDeviceId === id);
+        button.classList.toggle('updated', changedDevices.has(id));
+      }
+    }
+    bubbleLayer.addEventListener('pointerover', e => {
+      if (e.pointerType !== 'touch') previewDevice(e.target.closest('[data-map-device]')?.dataset.mapDevice);
+    });
+    bubbleLayer.addEventListener('pointerleave', () => previewDevice());
+    bubbleLayer.addEventListener('click', e => {
+      const button = e.target.closest('button');
+      if (button?.dataset.mapDevice) openMapDevice(button.dataset.mapDevice);
+      if (!button?.dataset.mapDevice) {
+        const room = e.target.closest('.plan-bubble')?.querySelector('.bubble-name');
+        if (room) lookAtRoom(room.dataset.place);
+      }
+    });
+
+    function openMapDevice(did) {
+      unfocusBulb();
+      const item = localPlan.items.find(it => it.id === did);
+      if (!item || !Object.keys(types[item.type]?.caps || {}).length) return;
+      const room = roomOfPlanItem(item);
+      if (room?.restricted) return;
+      if (selectedRoom && !(selectedRoom === 'living' && item.mount === 'ceiling')) {
+        selectedRoom = room?.id || null;
+      }
+      expandedCategoryKey = selectedRoom ? null : deviceCategory(item).key;
+      activeDeviceId = expandedDeviceId = did;
+      updateSelectionRing();
+      syncUI();
+      updateURL();
+      const controls = el('deviceControls');
+      const target = controls.querySelector('.cat-inline-ctrl') || controls;
+      target.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'instant' : 'smooth' });
+      repaint();
+    }
+
     function updateDeviceMarkers(metersPerPixel, polar, detail) {
       const overheadFactor = (1 - T.MathUtils.smoothstep(polar, 0.12, 0.44)) * (1 - T.MathUtils.smoothstep(detail, 0.04, 0.35));
       const lblW = metersPerPixel * 96;
       for (const { sprite } of roomLabelSprites) {
-        sprite.visible = overheadFactor > 0.05;
+        sprite.visible = bubbleLayer.hidden && overheadFactor > 0.05;
         sprite.material.opacity = overheadFactor * 0.96;
         sprite.scale.set(lblW, lblW * (80 / 256), 1);
       }
       const mScale = metersPerPixel * T.MathUtils.clamp(0.72 / metersPerPixel, 26, 38);
       for (const [id, vis] of deviceVisuals) {
         if (!vis.marker) continue;
-        const highlighted = id === hoverDevice || changedDevices.has(id) ||
-          (hoverCategory && vis.category === hoverCategory);
+        const highlighted = changedDevices.has(id);
         const emphasis = highlighted && detail < 0.35;
-        vis.marker.visible = emphasis || overheadFactor > 0.015;
+        vis.marker.visible = (bubbleLayer.hidden || !bubbleDevices.has(id)) && (emphasis || overheadFactor > 0.015);
         vis.marker.material.opacity = emphasis ? 1 : overheadFactor;
         vis.marker.renderOrder = emphasis ? 8 : 6;
         vis.marker.scale.setScalar(emphasis ? metersPerPixel * 42 : id === activeDeviceId ? mScale * 1.22 : mScale);
@@ -845,8 +1018,11 @@
       base.position.y = isScanMode() ? -0.177 : -0.05;
       for (const [id, vis] of deviceVisuals) vis.node.visible = showHome || id === closeupBulbId;
 
+      camera.updateMatrixWorld();
+      layoutBubbles(viewport.clientWidth, viewport.clientHeight, reservePx, (half * 2) / viewport.clientHeight, positionPortraits(viewport.clientWidth, viewport.clientHeight));
       updateDeviceMarkers((half * 2) / viewport.clientHeight, polar, state.detail);
       renderer.render(scene, camera);
+      positionPreview();
     }
 
     function repaint() { if (!drawFrame) drawFrame = requestAnimationFrame(render); }
@@ -1601,6 +1777,7 @@
         const vis = deviceVisuals.get(item.id);
         if (vis) vis.category = deviceCategory(item).key;
       }
+      rebuildBubbles();
       lastTopologySig = planTopologySig(localPlan);
       updateSelectionRing(true);
       markShadowDirty();
@@ -1609,6 +1786,7 @@
 
     function sync3DStatesFromPlan() {
       if (!localPlan) return;
+      syncBubbles();
       for (const it of (localPlan.items || [])) {
         const vis = deviceVisuals.get(it.id);
         if (!vis) continue;
@@ -1741,18 +1919,40 @@
     // ==========================================================================
     // Avatar Walking (`walk.js`)
     // ==========================================================================
-    const MEMBER_COAT_HEX = {
-      blue: '#2d6bc4',
-      rose: '#c74a7a',
-      amber: '#c97b2b',
-      mint: '#248a6b',
-      indigo: '#5558c8',
-      violet: '#7f4ec4'
-    };
+    const avatarMarkup = mb => mb.avatar_url
+        ? `<img class="user-hero-img" src="${esc(mb.avatar_url)}" alt="${esc(mb.name)}" decoding="async">`
+        : `<span class="tv-av is-hero tv-av-${esc(mb.avatar_color || 'blue')}"><span>${esc(memberInitial(mb))}</span></span>`;
+    const portraits = document.createElement('div');
+    portraits.className = 'map-portraits';
+    viewport.append(portraits);
+
+    function positionPortraits(width, height) {
+      const occupied = [];
+      const point = new T.Vector3();
+      portraits.hidden = !!focusPoint || installingBulb || !!placingDevice;
+      if (portraits.hidden) return occupied;
+      const small = width < 680;
+      const w = small ? 42 : 54, h = small ? 54 : 66;
+      for (const entry of residentActors.values()) {
+        const { node, position, visible } = entry;
+        point.copy(position).project(camera);
+        node.hidden = !visible || Math.abs(point.x) > 1 || Math.abs(point.y) > 1;
+        if (node.hidden) continue;
+        const x = (1 + point.x) * width / 2, y = (1 - point.y) * height / 2 - 14;
+        let cx = x, cy = y;
+        for (let n = 1; n <= 10 && occupied.some(r => Math.abs(cx-r.x)<w && Math.abs(cy-r.y)<h); n++) {
+          cx = x + (n%2 ? 1 : -1)*Math.ceil(n/2)*w;
+          if (cx < w/2 || cx > width-w/2) { cx = x; cy = y + (n%2 ? 1 : -1)*Math.ceil(n/2)*h; }
+        }
+        node.style.transform = `translate(${Math.round(cx)}px,${Math.round(cy)}px) translate(-50%,-50%)`;
+        occupied.push({ x: cx, y: cy, w, h });
+      }
+      return occupied;
+    }
 
     function ensureWalker() {
       if (!isScanMode() || !window.createRoomWalker) return null;
-      if (!walker) walker = window.createRoomWalker(T, source, scanHome);
+      if (!walker) walker = window.createRoomWalker(T, source);
       return walker;
     }
 
@@ -1766,7 +1966,7 @@
 
     function activeResidentRoom() {
       const r = getActiveResident();
-      return r?.actor?.avatar?.visible ? (r.roomId || null) : null;
+      return r?.visible ? (r.roomId || null) : null;
     }
 
     function clearWasdWalk() {
@@ -1774,9 +1974,6 @@
       wasdLast = null;
       wasdBlend = 0;
       keysDown.clear();
-      for (const entry of residentActors.values()) {
-        entry.actor.stride(entry.strideDist, 0);
-      }
     }
 
     function pickInitialMemberRoom(mb, idx, usedCounts) {
@@ -1800,7 +1997,7 @@
       if (!isScanMode() || !snapshot || !Array.isArray(snapshot.members) || snapshot.role === 'guest') {
         clearWasdWalk();
         for (const entry of residentActors.values()) {
-          entry.actor.avatar.visible = false;
+          entry.visible = false; entry.node.hidden = true;
         }
         return;
       }
@@ -1812,38 +2009,49 @@
 
       for (const [id, entry] of residentActors) {
         if (!nextIds.has(id)) {
-          entry.actor.dispose();
+          entry.node.remove();
           residentActors.delete(id);
         }
       }
 
       const roomSlotCounts = new Map();
       for (const entry of residentActors.values()) {
-        if (entry.actor.avatar.visible && entry.roomId) {
+        if (entry.visible && entry.roomId) {
           roomSlotCounts.set(entry.roomId, (roomSlotCounts.get(entry.roomId) || 0) + 1);
         }
       }
 
       members.forEach((mb, idx) => {
         const id = String(mb.id);
-        const colorHex = MEMBER_COAT_HEX[mb.avatar_color] || '#2d6bc4';
         let entry = residentActors.get(id);
         if (!entry) {
           const rid = pickInitialMemberRoom(mb, idx, roomSlotCounts);
           const slotIdx = roomSlotCounts.get(rid) || 0;
           roomSlotCounts.set(rid, slotIdx + 1);
-          const actor = w.createResident({ id, name: mb.name, colorHex, roleTag: mb.role_tag || 'adult' });
-          const spot = w.roomSpot(rid, slotIdx);
-          actor.avatar.position.copy(spot);
-          actor.avatar.rotation.y = ((idx * 1.4) % (Math.PI * 2)) - Math.PI;
-          entry = { id, actor, roomId: rid, strideDist: 0 };
+          const node = document.createElement('button');
+          node.type = 'button';
+          node.dataset.pickMember = id;
+          portraits.append(node);
+          entry = { id, node, position: w.roomSpot(rid, slotIdx), roomId: rid };
           residentActors.set(id, entry);
-        } else {
-          entry.actor.setIdentity(mb.name, colorHex);
         }
-        const atHome = mb.presence !== 'away';
-        entry.actor.avatar.visible = atHome;
-        entry.actor.setActive(id === activeId);
+        const signature = [mb.name, mb.avatar_url, mb.avatar_color].join('|');
+        if (entry.signature !== signature) {
+          entry.node.innerHTML = `<span class="user-hero-ring">${avatarMarkup(mb)}</span><span class="user-av-tag">${esc(mb.name)}</span>`;
+          entry.signature = signature;
+        }
+        // Restore the entrance only on arrival, never on a routine snapshot refresh.
+        if (mb.presence === 'home' && (entry.presence === 'away' || entry.presence === 'arriving')) {
+          entry.position.copy(w.spawn);
+          entry.roomId = w.room(entry.position, 'entry');
+        }
+        if (entry.presence !== mb.presence) {
+          entry.presence = mb.presence;
+          for (const bubble of bubbles) bubble.pose = null;
+          repaint();
+        }
+        entry.visible = mb.presence !== 'away';
+        entry.node.setAttribute('aria-pressed', String(id === activeId));
       });
     }
 
@@ -1853,7 +2061,7 @@
         return;
       }
       const activeEntry = getActiveResident();
-      if (!activeEntry || !activeEntry.actor.avatar.visible) {
+      if (!activeEntry || !activeEntry.visible) {
         clearWasdWalk();
         return;
       }
@@ -1878,23 +2086,15 @@
 
         wasdBlend = Math.min(1, wasdBlend + dt * 7.5);
         const stepLen = 2.05 * wasdBlend * dt;
-        const pos = activeEntry.actor.avatar.position;
-        const oldX = pos.x, oldZ = pos.z;
-        const moved = w ? w.moveWithSlide(pos, vx * stepLen, vz * stepLen) : false;
-        const distMoved = moved ? Math.hypot(pos.x - oldX, pos.z - oldZ) : 0;
-
-        const targetYaw = Math.atan2(vx, vz);
-        activeEntry.actor.avatar.rotation.y += wrap(targetYaw - activeEntry.actor.avatar.rotation.y) * (1 - Math.exp(-dt * 14));
-        activeEntry.strideDist += distMoved;
-        activeEntry.actor.stride(activeEntry.strideDist, moved ? wasdBlend : wasdBlend * 0.35);
-
+        const pos = activeEntry.position;
+        if (w) w.moveWithSlide(pos, vx * stepLen, vz * stepLen);
         if (w) {
           const prevRoom = activeEntry.roomId;
           const nextRoom = w.room(pos, prevRoom);
           if (nextRoom && nextRoom !== prevRoom) {
             activeEntry.roomId = nextRoom;
             const stillInPrev = [...residentActors.values()].some(
-              e => e !== activeEntry && e.actor.avatar.visible && e.roomId === prevRoom
+              e => e !== activeEntry && e.visible && e.roomId === prevRoom
             );
             api.environment(currentKey, { room: nextRoom, occupied: true })
               .then(s => applySnapshot(s, false)).catch(() => {});
@@ -1911,14 +2111,12 @@
       }
 
       wasdBlend = Math.max(0, wasdBlend - dt * 10);
-      activeEntry.actor.stride(activeEntry.strideDist, wasdBlend);
       repaint();
       if (wasdBlend > 0.01) {
         wasdFrame = requestAnimationFrame(stepWasdWalk);
       } else {
         wasdFrame = 0;
         wasdLast = null;
-        activeEntry.actor.stride(activeEntry.strideDist, 0);
         repaint();
       }
     }
@@ -1926,12 +2124,22 @@
     // ==========================================================================
     // Camera & UI State Sync
     // ==========================================================================
+    let overviewPose = null;
+    function snapDetail() {
+      stopSpring();
+      if (focusPoint) overviewPose = { ...state };
+      state = !focusPoint && overviewPose ? overviewPose : desired();
+      if (!focusPoint) overviewPose = null;
+      goal = { ...state };
+      repaint();
+    }
+
     function unfocusBulb() {
       if (!focusPoint && !closeupBulbId) return;
       focusPoint = null; closeupBulbId = null;
       updateSelectionRing();
       renderDevices();
-      move({ speed: 11 });
+      snapDetail();
     }
 
     function cancelInstall() {
@@ -1960,8 +2168,7 @@
       unfocusBulb();
       selectedRoom = id;
       expandedDeviceId = null;
-      zoom = 1;
-      if (!id) { yaw3 = YAW; tilt3 = ANGLE; }
+      if (!id) { zoom = 1; yaw3 = YAW; tilt3 = ANGLE; }
       passage.visible = Boolean(door && isScanMode());
       if (door && isScanMode()) {
         passage.rotation.set(-Math.PI / 2, 0, Math.atan2(-door.t[1], door.t[0]));
@@ -1978,7 +2185,8 @@
       updateSelectionRing();
       syncUI();
       updateURL();
-      move({ speed: door ? 8.4 : 10.4 });
+      if (!id) move({ speed: 10.4 });
+      else repaint();
     }
 
     function setView2D(to2D) {
@@ -2035,15 +2243,17 @@
     function itemOrb(it) {
       if (it.type === 'lamp') return { cls: 'is-lamp', svg: ICONS.bulb };
       if (it.type === 'ac') {
-        if (it.mode === '制热') return { cls: 'is-ac-heat', svg: ICONS.flame };
-        if (it.mode === '除湿') return { cls: 'is-ac-dry', svg: ICONS.droplet };
-        if (it.mode === '送风') return { cls: 'is-ac-fan', svg: ICONS.wind };
-        return { cls: 'is-ac-cool', svg: ICONS.snow };
+        const mode = { '制热': 'heat', '除湿': 'dry', '送风': 'fan' }[it.mode] || 'cool';
+        return { cls: 'is-ac-' + mode, svg: ICONS.ac };
+      }
+      if (it.type === 'floor_heat') return { cls: 'is-ac-heat', svg: ICONS.floor_heat };
+      if (['purifier', 'humidifier', 'dehumidifier', 'vacuum'].includes(it.type)) {
+        return { cls: it.type === 'vacuum' ? 'is-media' : 'is-fan', svg: ICONS[it.type] };
       }
       if (it.type === 'curtain') return { cls: 'is-curtain', svg: ICONS.curtain };
       if (it.type === 'camera') return { cls: 'is-camera', svg: ICONS.camera };
       if (it.type === 'lock') return { cls: 'is-lock', svg: ICONS.lock };
-      if (it.type === 'fan' || it.type === 'purifier') return { cls: 'is-fan', svg: ICONS.fan };
+      if (it.type === 'fan') return { cls: 'is-fan', svg: ICONS.fan };
       if (it.type === 'outlet') return { cls: 'is-outlet', svg: ICONS.outlet };
       if (it.type === 'speaker') return { cls: 'is-media', svg: ICONS.speaker };
       return { cls: 'is-generic', svg: ICONS.power };
@@ -2160,9 +2370,6 @@
       const heroBtn = el('activeUserBtn');
       const heroPeers = el('userHeroPeers');
       const butlerInp = el('butlerInput');
-      const avatarMarkup = mb => mb.avatar_url
-        ? `<img class="user-hero-img" src="${esc(mb.avatar_url)}" alt="${esc(mb.name)}" decoding="async">`
-        : `<span class="tv-av is-hero tv-av-${esc(mb.avatar_color || 'blue')}"><span>${esc(memberInitial(mb))}</span></span>`;
       if (heroDock && heroBtn) {
         if (activeMember) {
           const others = members.filter(m => String(m.id) !== String(activeMember.id));
@@ -2850,8 +3057,10 @@
               const orb = row.querySelector('[data-cat-dev-toggle]');
               if (orb) {
                 const io = itemOrb(it);
-                orb.className = `cat-dev-orb ${io.cls}`;
-                orb.innerHTML = io.svg;
+                if (!orb.classList.contains(io.cls)) {
+                  orb.className = `cat-dev-orb ${io.cls}`;
+                  orb.innerHTML = io.svg;
+                }
               }
               const stEl = row.querySelector('.cat-dev-state');
               if (stEl) stEl.textContent = shortStateText(it);
@@ -3266,11 +3475,8 @@
 
     function pickInteractive() {
       const targets = [];
-      for (const { actor } of residentActors.values()) {
-        if (actor.avatar.visible) targets.push(actor.hitMesh);
-      }
       for (const { node, marker, hit } of deviceVisuals.values()) {
-        if (!node.visible || !marker) continue;
+        if (!node.visible || !marker || (!bubbleLayer.hidden && bubbleDevices.has(marker.userData.deviceId))) continue;
         if (marker.visible && plan2D) targets.push(marker);
         targets.push(hit);
       }
@@ -3280,7 +3486,7 @@
       const point = new T.Vector3();
       let nearest, radius = 15;
       for (const { node, marker, worldPos } of deviceVisuals.values()) {
-        if (!marker || !node.visible) continue;
+        if (!node.visible || !marker || (!bubbleLayer.hidden && bubbleDevices.has(marker.userData.deviceId))) continue;
         point.copy(worldPos).project(camera);
         if (Math.abs(point.z) > 1) continue;
         const distance = Math.hypot((point.x - ndcTmp.x) * canvasRect.width,
@@ -3301,12 +3507,46 @@
         card.classList.toggle(cls, cat ? categories.has(cat) : ids.has(dev || catDev));
       });
     }
+    // Keep hover off the WebGL render path in both views.
+    const spatialPreview = document.createElement('div');
+    spatialPreview.className = 'spatial-preview';
+    spatialPreview.setAttribute('aria-hidden', 'true');
+    viewport.append(spatialPreview);
+
+    function positionPreview() {
+      if (!spatialPreview.childElementCount) return;
+      const point = new T.Vector3();
+      for (const badge of spatialPreview.children) {
+        const vis = deviceVisuals.get(badge.dataset.id);
+        badge.hidden = !vis?.node.visible || !bubbleLayer.hidden || !!focusPoint;
+        if (badge.hidden) continue;
+        point.copy(vis.worldPos).project(camera);
+        badge.style.left = (1 + point.x) * 50 + '%';
+        badge.style.top = (1 - point.y) * 50 + '%';
+      }
+    }
+
     function previewDevice(id = null, category = null) {
       if (id === hoverDevice && category === hoverCategory) return;
       hoverDevice = id;
       hoverCategory = category;
       markPanelDevices(new Set(id ? [id] : []), 'is-linked');
-      repaint();
+      spatialPreview.replaceChildren();
+      if (!bubbleLayer.hidden) {
+        syncBubbleHighlights();
+        return;
+      }
+      if (!id && !category) return;
+      for (const [key, button] of bubbleDevices) {
+        if (id ? key !== id : deviceVisuals.get(key)?.category !== category) continue;
+        const badge = document.createElement('span');
+        badge.dataset.id = key;
+        badge.className = 'bubble-device' + (button.classList.contains('on') ? ' on' : '');
+        badge.style.cssText = button.style.cssText;
+        badge.innerHTML = button.innerHTML;
+        spatialPreview.append(badge);
+      }
+      positionPreview();
     }
     chips.addEventListener('pointerover', e => {
       if (e.pointerType === 'touch') return;
@@ -3326,6 +3566,7 @@
     canvas.addEventListener('pointerdown', clearHover);
     canvas.addEventListener('pointermove', e => {
       if (!installingBulb && !placingDevice && !pointer) {
+        if (!bubbleLayer.hidden) return;
         if (e.pointerType !== 'touch' && !hoverFrame) hoverFrame = requestAnimationFrame(() => {
           hoverFrame = 0;
           raycastFloor(e);
@@ -3414,37 +3655,8 @@
       }
 
       const picked = pickInteractive();
-      if (picked?.object?.userData?.memberId !== undefined) {
-        const mid = picked.object.userData.memberId;
-        try {
-          if (String(mid) !== String(snapshot?.active_member_id)) {
-            const res = await api.setActiveMember(currentKey, mid);
-            const rb = el('replyBubble');
-            if (rb) { rb.hidden = true; rb.innerHTML = ''; }
-            applySnapshot(res.snapshot, false);
-          }
-          repaint();
-        } catch (ex) { showToast(ex.message || '切换失败', true); }
-        return;
-      }
       if (picked?.object?.userData?.deviceId) {
-        const did = picked.object.userData.deviceId;
-        const item = localPlan.items.find(it => it.id === did);
-        if (!item || !Object.keys(types[item.type]?.caps || {}).length) return;
-        const room = roomOfPlanItem(item);
-        if (room?.restricted) return;
-        if (selectedRoom && !(selectedRoom === 'living' && item.mount === 'ceiling')) {
-          selectedRoom = room?.id || null;
-        }
-        expandedCategoryKey = selectedRoom ? null : deviceCategory(item).key;
-        activeDeviceId = expandedDeviceId = did;
-        updateSelectionRing();
-        syncUI();
-        updateURL();
-        const controls = el('deviceControls');
-        const target = controls.querySelector('.cat-inline-ctrl') || controls;
-        target.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'instant' : 'smooth' });
-        repaint();
+        openMapDevice(picked.object.userData.deviceId);
         return;
       }
 
@@ -3457,11 +3669,11 @@
         : hitFloor && roomOfPlanItem({ x, y });
       if (room && !room.restricted) {
         lookAtRoom(room.id);
-        el('roomList').scrollIntoView({ block: 'nearest' });
+        if (window.innerWidth > 780) el('roomList').scrollIntoView({ block: 'nearest' });
       }
     });
 
-    canvas.addEventListener('wheel', e => {
+    viewport.addEventListener('wheel', e => {
       e.preventDefault();
       zoom = Math.max(0.52, Math.min(4.2, zoom * Math.exp(-e.deltaY * 0.0012)));
       move({ speed: 18, scaleOnly: true });
@@ -3729,7 +3941,7 @@
     }
 
     if (el('userHeroPeers')) {
-      el('userHeroPeers').onclick = async e => {
+      portraits.onclick = el('userHeroPeers').onclick = async e => {
         const pick = e.target.closest('[data-pick-member]');
         if (!pick) return;
         const nextId = pick.dataset.pickMember;
@@ -3743,6 +3955,7 @@
             const rb = el('replyBubble');
             if (rb) { rb.hidden = true; rb.innerHTML = ''; }
             applySnapshot(res.snapshot, false);
+            repaint();
           }
         } catch (err) { showToast(err.message || '切换失败', true); }
       };
@@ -3890,14 +4103,7 @@
       const did = tile.dataset.dev;
       expandedDeviceId = (expandedDeviceId === did) ? null : did;
       activeDeviceId = expandedDeviceId || did;
-      if (closeupBulbId) {
-        const vis = deviceVisuals.get(activeDeviceId);
-        if (vis?.isCeilingBulb) {
-          closeupBulbId = activeDeviceId;
-          focusPoint = vis.worldPos.clone().add(new T.Vector3(0, -0.053, 0));
-          move({ speed: 11 });
-        } else unfocusBulb();
-      }
+      unfocusBulb();
       updateSelectionRing(true);
       renderDevices(true);
       clearTimeout(expandRepaintTimer);
@@ -3946,16 +4152,10 @@
         if (it) {
           expandedDeviceId = (expandedDeviceId === did) ? null : did;
           activeDeviceId = did;
-          if (expandedDeviceId) {
-            const vis = deviceVisuals.get(did);
-            if (vis) {
-              focusPoint = vis.worldPos.clone();
-              zoom = Math.max(zoom, 1.35);
-              move({ speed: 10.5 });
-            }
-          }
+          unfocusBulb();
           updateSelectionRing(true);
           renderDevices(false);
+          repaint();
           const inlineEl = ctrlHost.querySelector('.cat-inline-ctrl');
           if (inlineEl && !reduced.matches) {
             inlineEl.style.transformOrigin = 'top center';
@@ -4031,7 +4231,7 @@
         focusPoint = vis.worldPos.clone().add(new T.Vector3(0, -0.053, 0));
         updateSelectionRing();
         renderDevices();
-        move({ speed: 11 });
+        snapDetail();
       }
       if (e.target.closest('[data-remove]')) {
         try {
