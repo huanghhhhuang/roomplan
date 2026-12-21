@@ -583,7 +583,7 @@
     let yaw3 = YAW, tilt3 = ANGLE, zoom = 1;
     let focusPoint = null, closeupBulbId = null;
     let installingBulb = false;
-    let walker = null, walkFollowActive = false;
+    let walker = null;
     const residentActors = new Map();
     const keysDown = new Set();
     let wasdFrame = 0, wasdLast = null, wasdBlend = 0;
@@ -605,10 +605,13 @@
       { key: 'security', label: '安防监控', unit: '台', types: ['camera', 'lock'], orbCls: 'is-camera', icon: ICONS.camera },
       { key: 'media', label: '影音家电', unit: '台', types: ['speaker', 'vacuum', 'outlet'], orbCls: 'is-media', icon: ICONS.speaker }
     ];
+    function deviceCategory(it) {
+      return HOME_CATEGORIES.find(c => c.types.includes(it.type)) || HOME_CATEGORIES[HOME_CATEGORIES.length - 1];
+    }
     function groupDevicesByCategory(smarts) {
       const buckets = new Map(HOME_CATEGORIES.map(c => [c.key, []]));
       for (const it of smarts) {
-        const match = HOME_CATEGORIES.find(c => c.types.includes(it.type)) || HOME_CATEGORIES[HOME_CATEGORIES.length - 1];
+        const match = deviceCategory(it);
         buckets.get(match.key).push(it);
       }
       return HOME_CATEGORIES
@@ -658,21 +661,6 @@
     function desired() {
       if (focusPoint) {
         return { x: focusPoint.x, y: focusPoint.y, z: focusPoint.z, polar: 1.31, yaw: yaw3, scale: logHeight(0.35, 0.34), detail: 1 };
-      }
-      if (walkFollowActive && isScanMode()) {
-        const activeRes = getActiveResident();
-        if (activeRes?.actor?.avatar?.visible) {
-          const p = activeRes.actor.avatar.position;
-          return {
-            x: p.x,
-            y: plan2D ? 0 : 0.72,
-            z: p.z,
-            polar: plan2D ? 0 : Math.max(0.72, Math.min(1.02, tilt3)),
-            yaw: plan2D ? 0 : yaw3,
-            scale: logHeight(4.6, 4.6),
-            detail: 0
-          };
-        }
       }
       const box = activeLayoutBounds();
       const center = box.getCenter(new T.Vector3());
@@ -943,7 +931,6 @@
     function startDevicePlacement(spec) {
       cancelInstall();
       unfocusBulb();
-      walkFollowActive = false;
       placingDevice = spec;
       canvas.classList.add('is-installing');
       el('bulbNotice').textContent = `点击房间地面摆放「${spec.name}」（按 Esc 取消）`;
@@ -1868,15 +1855,6 @@
         - (keysDown.has('KeyA') || keysDown.has('ArrowLeft') ? 1 : 0);
 
       if (fwd !== 0 || right !== 0) {
-        if (!walkFollowActive) {
-          walkFollowActive = true;
-          zoom = 1;
-          selectedRoom = null;
-          expandedDeviceId = null;
-          focusPoint = null;
-          closeupBulbId = null;
-          passage.visible = false;
-        }
         const w = ensureWalker();
         const camYaw = plan2D ? 0 : state.yaw;
         const fx = -Math.sin(camYaw), fz = -Math.cos(camYaw);
@@ -1916,7 +1894,6 @@
           }
         }
 
-        move({ speed: 9.5 });
         repaint();
         wasdFrame = requestAnimationFrame(stepWasdWalk);
         return;
@@ -1956,7 +1933,6 @@
 
     function startInstallBulb() {
       if (!isScanMode()) { showToast('仅客厅吊顶支持安装吸顶灯', true); return; }
-      walkFollowActive = false;
       cancelDevicePlacement();
       unfocusBulb();
       installingBulb = true;
@@ -1971,7 +1947,6 @@
     function lookAtRoom(id, door = null) {
       cancelInstall();
       unfocusBulb();
-      walkFollowActive = false;
       selectedRoom = id;
       expandedDeviceId = null;
       zoom = 1;
@@ -3187,7 +3162,6 @@
 
     async function switchHomePlan(nextKey) {
       if (nextKey === currentKey || sceneStaging) return;
-      walkFollowActive = false;
       clearWasdWalk();
       cancelInstall();
       unfocusBulb();
@@ -3360,21 +3334,41 @@
             if (rb) { rb.hidden = true; rb.innerHTML = ''; }
             applySnapshot(res.snapshot, false);
           }
-          walkFollowActive = true;
-          zoom = 1;
-          selectedRoom = null;
-          move({ speed: 9.5 });
           repaint();
         } catch (ex) { showToast(ex.message || '切换失败', true); }
         return;
       }
       if (picked?.object?.userData?.deviceId) {
         const did = picked.object.userData.deviceId;
-        activeDeviceId = did;
-        expandedDeviceId = did;
+        const item = localPlan.items.find(it => it.id === did);
+        if (!item || !Object.keys(types[item.type]?.caps || {}).length) return;
+        const room = roomOfPlanItem(item);
+        if (room?.restricted) return;
+        if (selectedRoom && !(selectedRoom === 'living' && item.mount === 'ceiling')) {
+          selectedRoom = room?.id || null;
+        }
+        expandedCategoryKey = selectedRoom ? null : deviceCategory(item).key;
+        activeDeviceId = expandedDeviceId = did;
         updateSelectionRing();
-        renderDevices(true);
+        syncUI();
+        updateURL();
+        const controls = el('deviceControls');
+        const target = controls.querySelector('.cat-inline-ctrl') || controls;
+        target.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'instant' : 'smooth' });
         repaint();
+        return;
+      }
+
+      if (!localPlan || placingDevice || installingBulb || focusPoint) return;
+      const labels = roomLabelSprites.filter(entry => entry.sprite.visible);
+      const labelHit = liveRay.intersectObjects(labels.map(entry => entry.sprite), false)[0];
+      const label = labels.find(entry => entry.sprite === labelHit?.object);
+      const [x, y] = hitFloor ? worldToPlan(hitFloor.x, hitFloor.z) : [];
+      const room = label ? localPlan.rooms.find(r => r.id === label.roomId)
+        : hitFloor && roomOfPlanItem({ x, y });
+      if (room && !room.restricted) {
+        lookAtRoom(room.id);
+        el('roomList').scrollIntoView({ block: 'nearest' });
       }
     });
 
@@ -3398,7 +3392,6 @@
         cancelInstall();
         cancelDevicePlacement();
         unfocusBulb();
-        walkFollowActive = false;
         clearWasdWalk();
         selectedRoom = null;
         zoom = 1;
@@ -3661,7 +3654,6 @@
             const rb = el('replyBubble');
             if (rb) { rb.hidden = true; rb.innerHTML = ''; }
             applySnapshot(res.snapshot, false);
-            if (walkFollowActive) move({ speed: 9.5 });
           }
         } catch (err) { showToast(err.message || '切换失败', true); }
       };
@@ -3946,7 +3938,6 @@
         if (closeupBulbId === item.id) { unfocusBulb(); return; }
         const vis = deviceVisuals.get(item.id);
         if (!vis) return;
-        walkFollowActive = false;
         closeupBulbId = item.id;
         focusPoint = vis.worldPos.clone().add(new T.Vector3(0, -0.053, 0));
         updateSelectionRing();
